@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lumina Travel Gallery - A premium travel photography portfolio featuring stunning destinations from around the world.">
+    <meta name="theme-color" content="#0b1120">
+    <title>Lumina Travel Gallery | Premium Photography Portfolio</title>
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#128247;</text></svg>">
+<base target="_blank">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-gradient"></div>
+
+    <!-- ============================================
+         NAVIGATION
+         ============================================ -->
+    <nav class="navbar">
+        <div class="navbar__inner">
+            <a href="#" class="navbar__logo">
+                <span class="navbar__logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                        <circle cx="12" cy="13" r="3"/>
+                    </svg>
+                </span>
+                <span>Lumina</span>
+            </a>
+            <span class="navbar__tagline">Travel Photography</span>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         HERO SECTION
+         ============================================ -->
+    <header class="hero">
+        <!-- 3D Background Image -->
+        <div class="hero__bg">
+            <img class="hero__bg-img" src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=1920&q=90" alt="" aria-hidden="true">
+            <div class="hero__bg-overlay"></div>
+            <div class="hero__bg-vignette"></div>
+            <div class="hero__bg-particles" id="heroParticles"></div>
+        </div>
+
+        <div class="hero__badge">
+            <span>&#127758;</span>
+            <span>Explore the World</span>
+        </div>
+        <h1 class="hero__title">
+            Discover Beautiful<br><span class="hero__title-accent">Destinations</span>
+        </h1>
+        <p class="hero__subtitle">
+            A curated collection of breathtaking travel photography from the world's most stunning places
+        </p>
+        <div class="hero__stats">
+            <div class="hero__stat">
+                <div class="hero__stat-number">0</div>
+                <div class="hero__stat-label">Destinations</div>
+            </div>
+            <div class="hero__stat">
+                <div class="hero__stat-number">0</div>
+                <div class="hero__stat-label">Photos</div>
+            </div>
+            <div class="hero__stat">
+                <div class="hero__stat-number">0</div>
+                <div class="hero__stat-label">Categories</div>
+            </div>
+        </div>
+
+        <!-- 3D Floating Image Showcase -->
+        <div class="hero__3d-scene" id="hero3dScene">
+            <div class="hero__3d-card hero__3d-card--back">
+                <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Swiss Alps" loading="eager">
+                <div class="hero__3d-card-glow"></div>
+            </div>
+            <div class="hero__3d-card hero__3d-card--left">
+                <img src="https://images.unsplash.com/photo-1493246507139-91e8fad9978e?w=600&q=80" alt="Mountain Lake" loading="eager">
+                <div class="hero__3d-card-glow"></div>
+            </div>
+            <div class="hero__3d-card hero__3d-card--center">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=700&q=80" alt="Tropical Beach" loading="eager">
+                <div class="hero__3d-card-glow"></div>
+            </div>
+            <div class="hero__3d-card hero__3d-card--right">
+                <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=600&q=80" alt="Norway Fjord" loading="eager">
+                <div class="hero__3d-card-glow"></div>
+            </div>
+            <div class="hero__3d-card hero__3d-card--front">
+                <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80" alt="Santorini" loading="eager">
+                <div class="hero__3d-card-glow"></div>
+            </div>
+            <div class="hero__3d-reflection"></div>
+        </div>
+    </header>
+
+    <!-- ============================================
+         CONTROLS: Search & Filters
+         ============================================ -->
+    <section class="controls" aria-label="Gallery controls">
+        <!-- Search Bar -->
+        <div class="search-wrap">
+            <svg class="search-wrap__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+                type="text"
+                id="searchInput"
+                class="search-wrap__input"
+                placeholder="Search destinations..."
+                aria-label="Search destinations"
+                autocomplete="off"
+            >
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <nav class="filters" id="filters" aria-label="Category filters" role="tablist">
+            <!-- Filter buttons injected by JS -->
+        </nav>
+
+        <!-- Image Style Filters -->
+        <div class="style-filters" id="styleFilters" aria-label="Image style filters">
+            <span class="style-filters__label">Style:</span>
+            <button class="style-filter-btn active" data-style="none" title="Original">Original</button>
+            <button class="style-filter-btn" data-style="grayscale" title="Grayscale">Grayscale</button>
+            <button class="style-filter-btn" data-style="sepia" title="Sepia">Sepia</button>
+            <button class="style-filter-btn" data-style="warm" title="Warm">Warm</button>
+            <button class="style-filter-btn" data-style="cool" title="Cool">Cool</button>
+            <button class="style-filter-btn" data-style="contrast" title="High Contrast">Vivid</button>
+            <button class="style-filter-btn" data-style="vintage" title="Vintage">Vintage</button>
+            <button class="style-filter-btn" data-style="dramatic" title="Dramatic">Dramatic</button>
+        </div>
+    </section>
+
+    <!-- ============================================
+         GALLERY GRID
+         ============================================ -->
+    <main>
+        <section class="gallery" id="gallery" aria-label="Travel destinations gallery">
+            <!-- Gallery cards injected by JS -->
+        </section>
+    </main>
+
+    <!-- ============================================
+         LIGHTBOX / MODAL
+         ============================================ -->
+    <div
+        class="lightbox"
+        id="lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Image lightbox"
+    >
+        <!-- Close Button -->
+        <button
+            class="lightbox__close"
+            id="lightboxClose"
+            aria-label="Close lightbox"
+            title="Close (Esc)"
+        >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 6 6 18"></path>
+                <path d="m6 6 12 12"></path>
+            </svg>
+        </button>
+
+        <!-- Previous Button -->
+        <button
+            class="lightbox__nav lightbox__nav--prev"
+            id="lightboxPrev"
+            aria-label="Previous image"
+            title="Previous (&larr;)"
+        >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6"></path>
+            </svg>
+        </button>
+
+        <!-- Next Button -->
+        <button
+            class="lightbox__nav lightbox__nav--next"
+            id="lightboxNext"
+            aria-label="Next image"
+            title="Next (&rarr;)"
+        >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m9 18 6-6-6-6"></path>
+            </svg>
+        </button>
+
+        <!-- Lightbox Content -->
+        <div class="lightbox__content">
+            <div class="lightbox__image-container">
+                <div class="lightbox__image-wrap">
+                    <img
+                        class="lightbox__image"
+                        id="lightboxImage"
+                        src=""
+                        alt=""
+                    >
+                </div>
+            </div>
+
+            <!-- Lightbox Info -->
+            <div class="lightbox__info">
+                <h2 class="lightbox__location" id="lightboxLocation"></h2>
+                <p class="lightbox__caption" id="lightboxCaption"></p>
+                <p class="lightbox__counter" id="lightboxCounter"></p>
+            </div>
+
+            <!-- Thumbnail Strip -->
+            <div class="lightbox__thumbnails" id="lightboxThumbnails"></div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <p>Built with <span class="footer__heart">&#10084;</span> &mdash; Lumina Travel Gallery</p>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
